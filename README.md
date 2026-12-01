@@ -2,7 +2,7 @@
 
 The site builds itself from the folders in this repo. Every time something is saved to the `main` branch, GitHub rebuilds it and publishes it (takes about a minute).
 
-Live site: https://otherbro.github.io/otherbrother-site
+Live site: https://otherbrother.com (GitHub Pages, custom domain set in the repo's Settings → Pages)
 
 ## Where things live
 
@@ -66,9 +66,9 @@ Add `draft: true` to hide a project without deleting it.
 
 Rename the folders' numbers (`03-` ↔ `04-`).
 
-## Move to otherbrother.com
+## Domain
 
-In `site.json` set `"url": "https://otherbrother.com"`, `"basePath": ""`, and add `"domain": "otherbrother.com"`. Then point the domain's DNS at GitHub Pages (keep the email MX records as they are).
+The site is served at https://otherbrother.com: `site.json` has `"url": "https://otherbrother.com"`, `"basePath": ""` and `"domain": "otherbrother.com"`, and the domain's DNS points at GitHub Pages (email MX records unchanged). Old Squarespace addresses redirect via `"redirects"` in `site.json`.
 
 ## Build locally (optional)
 
