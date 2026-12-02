@@ -211,9 +211,9 @@ function mediaBlock(kind, arg, items, ctx) {
   }
   if (kind === 'images') {
     const ratio = arg || '4/3';
-    // Columns that fill every row: 1 → 1, 2/4/8/10 → 2, 3/6/9 → 3; other counts fall back to 3.
+    // Columns that fill every row: 1 → 1, 3/6/9 → 3, 5/10 → 5, 2/4/8 → 2; other counts fall back to 3.
     const n = items.length;
-    const cols = n === 1 ? 1 : n % 3 === 0 ? 3 : n % 2 === 0 ? 2 : 3;
+    const cols = n === 1 ? 1 : n % 3 === 0 ? 3 : n % 5 === 0 ? 5 : n % 2 === 0 ? 2 : 3;
     return `<div class="media-grid cols-${cols}" style="--ratio: ${esc(ratio)}">${items.map(it =>
       `<figure class="still"><a href="${esc(ctx.mediaPath ? ctx.mediaPath(it.a) : it.a)}">${img(it)}</a>${caption(it)}</figure>`).join('')}</div>`;
   }

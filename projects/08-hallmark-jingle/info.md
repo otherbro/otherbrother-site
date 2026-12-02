@@ -8,7 +8,7 @@ loop_mobile: loop-mobile.mp4
 description: "Jingle, a stop-motion short by Other Brother promoting Hallmark's Jingle book series, made with highly poseable puppets."
 ---
 
-Hallmark's Jingle book series stars highly poseable stop-motion puppets. We worked closely with Hallmark's in-house team to make this short to promote it, from writing the story through production, and had a lot of fun bringing the books to life.
+Hallmark’s book series, Jingle, features highly poseable stop motion puppets. We collaborated closely with their internal team to put together this animated piece to promote it. From writing the story to creation and production, we had a lot of fun bringing this book series to life.
 
 ### Pre-production
 
