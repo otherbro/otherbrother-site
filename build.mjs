@@ -136,6 +136,7 @@ function embed(spec, title, ratio = '') {
 //   ::: video center     same, centered (for clips narrower than the column)
 //   ::: videos 1/1       a grid of Vimeo videos, same line format (ratio optional, default 16/9)
 //   ::: images 16/9      a grid of images from the project folder:  file.jpg | alt text | optional caption
+//   ::: images 3/2 4-across   same, 4 per row on desktop, a short last row centered
 //   ::: row              videos and images side by side at equal height (Vimeo line or file.jpg | alt);
 //                        a row with one item is capped to the screen height (for tall art); `::: row center` centers it
 function markdown(md, ctx = {}) {
@@ -210,10 +211,16 @@ function mediaBlock(kind, arg, items, ctx) {
     return `<div class="media-grid cols-${cols}"${style}>${items.map(it => embed(it.a, it.b)).join('')}</div>`;
   }
   if (kind === 'images') {
-    const ratio = arg || '4/3';
-    // Columns that fill every row: 1 → 1, 3/6/9 → 3, 5/10 → 5, 2/4/8 → 2; other counts fall back to 3.
+    // `::: images 3/2 4-across` sets the columns; a short last row is centered.
+    const across = arg.match(/(?:^|\s)(\d)-across\b/);
+    const ratio = arg.replace(/(?:^|\s)\d-across\b/, '').trim() || '4/3';
+    if (across) {
+      return `<div class="media-grid flow" style="--ratio: ${esc(ratio)}; --cols: ${across[1]}">${items.map(it =>
+        `<figure class="still"><a href="${esc(ctx.mediaPath ? ctx.mediaPath(it.a) : it.a)}">${img(it)}</a>${caption(it)}</figure>`).join('')}</div>`;
+    }
+    // Otherwise columns that fill every row: 1 → 1, 3/6/9 → 3, 2/4/8/10 → 2; other counts fall back to 3.
     const n = items.length;
-    const cols = n === 1 ? 1 : n % 3 === 0 ? 3 : n % 5 === 0 ? 5 : n % 2 === 0 ? 2 : 3;
+    const cols = n === 1 ? 1 : n % 3 === 0 ? 3 : n % 2 === 0 ? 2 : 3;
     return `<div class="media-grid cols-${cols}" style="--ratio: ${esc(ratio)}">${items.map(it =>
       `<figure class="still"><a href="${esc(ctx.mediaPath ? ctx.mediaPath(it.a) : it.a)}">${img(it)}</a>${caption(it)}</figure>`).join('')}</div>`;
   }

@@ -21,7 +21,7 @@ Before a single frame is shot, the animatic locks the story and timing, and live
 
 #### Initial storyboards
 
-::: images 3/2
+::: images 905/600 4-across
 board-01.jpg | Storyboard 1, pencil: wide shot of a snowy field between pine trees, the boy beside a small snowman, his dog in the distance
 board-02.jpg | Storyboard 2, pencil: the boy lifts a snowball onto the snowman as his dog watches
 board-03.jpg | Storyboard 3, pencil: close-up of the boy pressing the snowball onto the snowman's body
