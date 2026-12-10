@@ -6,7 +6,10 @@
   "basePath": "",
   "domain": "otherbrother.com",
   "email": "info@otherbrother.com",
-  "founders": ["Isaiah Powers", "Stuart Bury"],
+  "founders": [
+    "Isaiah Powers",
+    "Stuart Bury"
+  ],
   "social": {
     "Instagram": "https://www.instagram.com/otherbrotherstudios/",
     "YouTube": "https://www.youtube.com/@otherbrother",
@@ -40,5 +43,12 @@
     "clarity": "ikf3v5aibd",
     "googleAnalytics": "G-JZ3V0L9G1S",
     "googleSiteVerification": ""
+  },
+  "shortcuts": {
+    "/dash": {
+      "to": "https://claude.ai/artifact/7eD6SoWcDkRHkc5G4Dyiu5",
+      "title": "OB Dashboard",
+      "icon": "/assets/ob-dashboard-icon.png"
+    }
   }
 }

@@ -549,6 +549,24 @@ function redirectPage(to) {
 `;
 }
 
+/* Home-screen shortcut: an address that forwards to an outside link, with its own iPhone icon and name.
+   /dash?add shows how to add it (and drops ?add from the address, so the saved shortcut forwards). */
+function shortcutPage(s) {
+  const to = JSON.stringify(s.to);
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(s.title)}</title><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="${esc(s.title)}">
+<link rel="apple-touch-icon" href="${href(s.icon)}"><link rel="icon" href="${href(s.icon)}">
+<script>if (!/[?&]add(=|&|$)/.test(location.search)) location.replace(${to}); else history.replaceState(null, '', location.pathname);</script>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#EFF7FE;color:#0A1236;font:16px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;padding:24px;box-sizing:border-box;text-align:center}
+img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 20px rgba(10,18,54,.15)}a{display:inline-block;margin:20px 0;background:#1A2C96;color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px}p{margin:6px 0;color:#4A5578}</style></head>
+<body><main><img src="${href(s.icon)}" alt=""><h1 style="font-size:22px;margin:14px 0 4px">${esc(s.title)}</h1>
+<a href="${esc(s.to)}">Open ${esc(s.title)}</a>
+<p>To keep it on your iPhone: tap Share, then <strong>Add to Home Screen</strong>.</p></main></body></html>
+`;
+}
+
 function notFoundPage() {
   return `${head({ title: `Page not found — ${site.name}`, description: site.description, url: '/404.html' })}
 <body class="plain">
@@ -596,6 +614,9 @@ copyDir(path.join(ROOT, 'content'), path.join(OUT, 'content'), f => !f.endsWith(
 
 for (const [from, to] of Object.entries(site.redirects || {})) {
   write(path.join(from.replace(/^\/+/, ''), 'index.html'), redirectPage(to));
+}
+for (const [from, s] of Object.entries(site.shortcuts || {})) {
+  write(path.join(from.replace(/^\/+/, ''), 'index.html'), shortcutPage(s));
 }
 write('404.html', notFoundPage());
 write('.nojekyll', '');
